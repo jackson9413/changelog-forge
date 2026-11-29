@@ -1,0 +1,51 @@
+commit 9f8e7d6c5b4a39281706f5e4d3c2b1a0987654
+Author: Sam Lee <sam.lee@example.com>
+Date:   Wed Nov 25 16:40:03 2026 -0600
+
+    Fixed the crash on startup
+
+    It was the config file.
+
+commit 8a7b6c5d4e3f21908a7b6c5d4e3f2a1b0c9d8e7f
+Author: Sam Lee <sam.lee@example.com>
+Date:   Wed Nov 25 17:02:55 2026 -0600
+
+    Updated the code to recieve the payload from the new endpoint
+
+commit 7b6c5d4e3f2a10981706f5e4d3c2b1a098765432
+Author: Ravi Menon <ravi.menon@example.com>
+Date:   Wed Nov 25 18:11:20 2026 -0600
+
+    feature: add the new dashboard
+
+commit 6c5d4e3f2a1b0988170605f4e3d2c1b0a99887766
+Author: Ravi Menon <ravi.menon@example.com>
+Date:   Wed Nov 25 19:20:41 2026 -0600
+
+    WIP
+
+commit 5d4e3f2a1b0c99887766554433221100ffeeddcc
+Author: Sam Lee <sam.lee@example.com>
+Date:   Wed Nov 25 20:45:09 2026 -0600
+
+    seperate the config loader from the application bootstrap so that the loader can be tested on its own without starting the whole server
+
+commit 4e3f2a1b0c9d9887766554433221100ffeeddccaa
+Author: Unknown <unknown@example.com>
+Date:   Wed Nov 25 21:03:17 2026 -0600
+
+    fix:
+
+commit 3f2a1b0c9d8e77665544332211000ffeeddccbbaa
+Author: Ravi Menon <ravi.menon@example.com>
+Date:   Wed Nov 25 21:50:32 2026 -0600
+
+    refactor(User Auth): move the login code
+
+    The old module is still imported by two tests.
+
+commit 2a1b0c9d8e7f6655443322110000ffeeddccbbaa99
+Author: Sam Lee <sam.lee@example.com>
+Date:   Wed Nov 25 22:31:58 2026 -0600
+
+    Fixed  the double  space in the output

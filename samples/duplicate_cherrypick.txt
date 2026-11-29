@@ -1,0 +1,55 @@
+commit 1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 11:02:10 2026 -0600
+
+    fix(api): stop double counting refunded orders (#322)
+
+    The refund webhook was counted twice when it arrived in the same
+    minute as the settlement webhook.
+
+commit 2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 11:40:22 2026 -0600
+
+    fix(api): stop double counting refunded orders (#322)
+
+    The refund webhook was counted twice when it arrived in the same
+    minute as the settlement webhook.
+
+commit 1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 11:02:10 2026 -0600
+
+    fix(api): stop double counting refunded orders (#322)
+
+    The refund webhook was counted twice when it arrived in the same
+    minute as the settlement webhook.
+
+commit 3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 12:15:40 2026 -0600
+
+    Merge branch 'main' into feature/refunds
+
+commit 4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 12:20:05 2026 -0600
+
+    fixup! fix(api): stop double counting refunded orders (#322)
+
+commit 5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708
+Author: Jo Alvarez <jo.alvarez@example.com>
+Date:   Tue Nov 24 12:26:31 2026 -0600
+
+    fix(api): stop double counting refunded orders (#322)
+
+    The refund webhook was counted twice when it arrived in the same
+    minute as the settlement webhook.
+
+commit 6f708192a3b4c5d6e7f8091a2b3c4d5e6f70819
+Author: Kim Patel <kim.patel@example.com>
+Date:   Tue Nov 24 13:04:18 2026 -0600
+
+    fix(api): stop double counting refunded orders (#322)
+
+    A cherry pick of the same fix landed on the release branch.

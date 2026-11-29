@@ -1,0 +1,43 @@
+commit 8b9c0d1e2f3a41526374859607b8c9d0e1f2a3b4
+Author: Lee Chan <lee.chan@example.com>
+Date:   Sun Nov 22 10:15:44 2026 -0600
+
+    Revert "feat(api): add the retry policy"
+
+commit 9c0d1e2f3a4b52637485960718293a4b5c6d7e8f
+Author: Lee Chan <lee.chan@example.com>
+Date:   Sun Nov 22 10:31:12 2026 -0600
+
+    updated deps
+
+commit 0d1e2f3a4b5c637485960718293a4b5c6d7e8f90
+Author: Lee Chan <lee.chan@example.com>
+Date:   Sun Nov 22 11:02:37 2026 -0600
+
+    Fixed the typo in the readme
+
+commit 1e2f3a4b5c6d7485960718293a4b5c6d7e8f9001
+Author: Noor Haddad <noor.haddad@example.com>
+Date:   Sun Nov 22 11:44:19 2026 -0600
+
+    Bump the dependency versions and fix the build
+
+commit 2f3a4b5c6d7e85960718293a4b5c6d7e8f900112
+Author: Noor Haddad <noor.haddad@example.com>
+Date:   Sun Nov 22 12:20:58 2026 -0600
+
+    seperate the build steps from the release script
+
+commit 3a4b5c6d7e8f960718293a4b5c6d7e8f90011223
+Author: Lee Chan <lee.chan@example.com>
+Date:   Sun Nov 22 13:05:41 2026 -0600
+
+    merge the release branch back into main
+
+commit 4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3
+Author: Lee Chan <lee.chan@example.com>
+Date:   Sun Nov 22 13:40:05 2026 -0600
+
+    feat(settings): add a dark mode toggle for the console (#204)
+
+    The toggle stores the preference and applies it to the console theme.

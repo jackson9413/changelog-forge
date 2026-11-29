@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>changelog-forge</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>changelog-forge</h1>
+    <p>Paste a git log. Get a release review, a changelog and release notes.</p>
+  </div>
+  <div class="topbar-actions">
+    <span class="pill" id="log-format">no log yet</span>
+    <span class="pill pill-quiet">local only - nothing leaves this machine</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel panel-input">
+    <h2>1. The log</h2>
+    <textarea id="log" spellcheck="false" placeholder="Paste the output of git log here.
+
+git log --no-merges works best, but plain git log, git log --oneline and a plain list of commit subjects all work."></textarea>
+    <div class="row">
+      <label class="field">
+        <span>Current version</span>
+        <input id="current-version" type="text" placeholder="1.4.2" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Target version</span>
+        <input id="target-version" type="text" placeholder="1.5.0" autocomplete="off">
+      </label>
+    </div>
+    <label class="field">
+      <span>Repository URL (optional)</span>
+      <input id="repo-url" type="text" placeholder="https://github.com/owner/repo" autocomplete="off">
+    </label>
+    <div class="row">
+      <label class="field">
+        <span>Review profile</span>
+        <select id="profile"></select>
+      </label>
+      <label class="field field-check">
+        <input id="include-noise" type="checkbox">
+        <span>Keep merge and fixup commits in the notes</span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="field field-wide">
+        <span>Load a built in sample</span>
+        <select id="sample"></select>
+      </label>
+      <button class="btn btn-ghost" id="load-sample" type="button">Load</button>
+    </div>
+    <div class="row actions">
+      <button class="btn btn-primary" id="analyze" type="button">Review the release</button>
+      <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+      <span class="hint">Cmd or Ctrl + Enter also runs the review.</span>
+    </div>
+    <p class="hint" id="warnings"></p>
+  </section>
+
+  <section class="panel panel-output">
+    <div id="empty-state" class="empty">
+      <h2>Nothing reviewed yet</h2>
+      <p>Paste a log on the left and press Review the release. You will get a readiness score, the findings behind it, a generated changelog and release notes you can publish.</p>
+    </div>
+
+    <div id="results" class="hidden">
+      <div class="scorebar">
+        <div class="scorebox">
+          <span class="score-label">Release readiness</span>
+          <span class="score-value" id="score-value">0</span>
+          <span class="score-verdict" id="score-verdict">-</span>
+        </div>
+        <div class="scoremeta">
+          <div><span>Commits read</span><strong id="meta-commits">0</strong></div>
+          <div><span>Recommended version</span><strong id="meta-version">-</strong></div>
+          <div><span>Why</span><strong id="meta-reason">-</strong></div>
+          <div><span>Findings</span><strong id="meta-findings">0</strong></div>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="changelog" type="button">Changelog</button>
+        <button class="tab" data-tab="notes" type="button">Release notes</button>
+        <button class="tab" data-tab="findings" type="button">Findings</button>
+        <button class="tab" data-tab="score" type="button">Score</button>
+        <button class="tab" data-tab="commits" type="button">Commits</button>
+        <button class="tab" data-tab="plan" type="button">Fix plan</button>
+        <button class="tab" data-tab="history" type="button">History</button>
+      </nav>
+
+      <div class="tabpanel" id="panel-changelog">
+        <div class="panelhead">
+          <h3>Generated changelog</h3>
+          <div class="panelhead-actions">
+            <button class="btn btn-ghost" data-copy="changelog" type="button">Copy</button>
+            <button class="btn btn-ghost" data-download="changelog" type="button">Download</button>
+          </div>
+        </div>
+        <pre class="markdown" id="changelog-output"></pre>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-notes">
+        <div class="panelhead">
+          <h3>Release notes</h3>
+          <div class="panelhead-actions">
+            <button class="btn btn-ghost" data-copy="release_notes" type="button">Copy</button>
+            <button class="btn btn-ghost" data-download="release-notes" type="button">Download</button>
+          </div>
+        </div>
+        <pre class="markdown" id="notes-output"></pre>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-findings">
+        <div class="panelhead">
+          <h3>Findings</h3>
+          <div class="panelhead-actions">
+            <span class="hint" id="findings-summary"></span>
+          </div>
+        </div>
+        <div id="findings-output" class="findings"></div>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-score">
+        <div class="panelhead"><h3>Scorecard</h3></div>
+        <div id="axes-output" class="axes"></div>
+        <h4>Structural caps applied</h4>
+        <ul id="caps-output" class="caps"></ul>
+        <h4>Profile</h4>
+        <p class="hint" id="profile-output"></p>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-commits">
+        <div class="panelhead">
+          <h3>Commits</h3>
+          <div class="panelhead-actions">
+            <button class="btn btn-ghost" data-download="csv" type="button">Download CSV</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table class="commits" id="commits-output"></table>
+        </div>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-plan">
+        <div class="panelhead"><h3>Prioritised fix plan</h3></div>
+        <div class="tablewrap">
+          <table class="commits" id="plan-output"></table>
+        </div>
+      </div>
+
+      <div class="tabpanel hidden" id="panel-history">
+        <div class="panelhead"><h3>Saved releases</h3></div>
+        <div class="savebox">
+          <label class="field">
+            <span>Rating</span>
+            <select id="rating">
+              <option value="">not rated</option>
+              <option value="1">1 - poor</option>
+              <option value="2">2 - weak</option>
+              <option value="3">3 - fine</option>
+              <option value="4">4 - good</option>
+              <option value="5">5 - excellent</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Notes</span>
+            <input id="notes" type="text" placeholder="What happened with this release?" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" id="save" type="button">Save this release</button>
+        </div>
+        <div id="history-output" class="history"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
